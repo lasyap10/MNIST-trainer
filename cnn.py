@@ -66,7 +66,7 @@ class SiameseNeuralNetwork(nn.Module):
         embedding1 = self.forward_once(input1)
         embedding2 = self.forward_once(input2)
         distance = torch.linalg.norm(embedding1 - embedding2, dim=1)  # Calculate the Euclidean distance between embeddings
-        return embedding1, embedding2, distance
+        return distance
 
 
 if __name__ == "__main__":
@@ -83,8 +83,6 @@ if __name__ == "__main__":
     siamese_model = SiameseNeuralNetwork()
     x1 = torch.randn([64, 1, 28, 28])
     x2 = torch.randn([64, 1, 28, 28])
-    siamese_output1, siamese_output2, distance = siamese_model(x1, x2)
-    print(siamese_output1.shape)
-    print(siamese_output2.shape)
+    distance = siamese_model(x1, x2)
     print(distance.shape)
     print(distance[:5]) # Print the first 5 distances
